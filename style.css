@@ -349,3 +349,16 @@ body.developer-mode {
         background-color: #7f8c8d;
         color: #fff;
     }
+
+
+/* Fix: صفحه جزوه‌ها باید تمام فضای ظرف را بپوشاند */
+#arabic-notes-screen {
+    min-height: 400px;
+    background-color: #3d3a00;
+}
+
+/* پس‌زمینه قرمز-نارنجی برای بخش عربی */
+body:has(#arabic-menu-screen.active),
+body:has(#arabic-notes-screen.active) {
+    background: linear-gradient(135deg, #e85d04, #ff8c00);
+}
