@@ -3,19 +3,56 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>کوییز جغرافیای ایران</title>
+    <title>SchoolGames</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="quiz-container">
-        <!-- صفحه شروع بازی -->
-        <div id="start-screen" class="screen active">
+        
+        <!-- ===== منوی اصلی (Main Menu) ===== -->
+        <div id="main-menu-screen" class="screen active">
+            <h1 class="main-title">SchoolGames</h1>
+            <p>آماده ای که خودت رو به چالش بکشی؟</p>
+            
+            <div class="main-menu-buttons">
+                <button id="btn-geography" class="subject-btn geo-btn">جغرافیا</button>
+                <button id="btn-arabic" class="subject-btn ar-btn">عربی</button>
+            </div>
+            
+            <button id="btn-dev-mode" class="dev-btn">Developer Mode</button>
+            <button id="btn-email-dev" class="email-btn">📧 Email the programmer</button>
+        </div>
+
+        <!-- ===== منوی عربی ===== -->
+        <div id="arabic-menu-screen" class="screen">
+            <h1 class="arabic-title">عربی</h1>
+            <p>به بخش عربی خوش آمدید!</p>
+            
+            <div class="arabic-menu-buttons">
+                <button id="btn-arabic-quiz" class="subject-btn">مسابقه رو شروع کن!</button>
+                <button id="btn-arabic-notes" class="subject-btn">جزوه های خانم <اسم معلم></button>
+            </div>
+            
+            <button id="btn-back-to-main" class="dev-btn">بازگشت به منوی اصلی</button>
+        </div>
+
+        <!-- ===== صفحه جزوه ها ===== -->
+        <div id="arabic-notes-screen" class="screen">
+            <h1 class="arabic-title">جزوه ها</h1>
+            <p>هنوز اینجا چیزی اضافه نشده! بعدا دوباره بیا</p>
+            <button id="btn-back-to-arabic" class="dev-btn">بازگشت</button>
+        </div>
+
+        <!-- ===== صفحات جغرافیا (همه از قبل بود) ===== -->
+        <div id="start-screen" class="screen">
             <h1>جغرافیای ایران</h1>
             <p>چقدر این کتاب رو خوب خوندی؟</p>
             <button id="start-btn">شروع بازی</button>
-            <button id="dev-mode-btn" class="dev-btn">Developer Mode</button>
+            <button id="btn-back-to-main-from-geo" class="dev-btn">بازگشت به منوی اصلی</button>
         </div>
 
+        <!-- ... بقیه صفحات (password-modal، dev-screen، questions-list، quiz-screen، end-screen) بدون تغییر می‌مونن ... -->
+        
         <!-- مودال رمز عبور -->
         <div id="password-modal" class="modal">
             <div class="modal-content">
@@ -54,9 +91,7 @@
             <div class="question-container">
                 <h2 id="question-text">متن سوال اینجا قرار می‌گیرد</h2>
             </div>
-            <div id="options-container" class="options-container">
-                <!-- گزینه‌ها به صورت داینامیک با جاوااسکریپت اضافه می‌شوند -->
-            </div>
+            <div id="options-container" class="options-container"></div>
             <button id="next-btn" class="hide">سوال بعدی</button>
         </div>
 
@@ -64,26 +99,22 @@
         <div id="end-screen" class="screen">
             <h1>بازی تمام شد!</h1>
             <p>امتیاز نهایی شما: <span id="final-score">۰</span></p>
-
-            <!-- فرم ثبت رکورد -->
             <div id="record-form">
                 <input type="text" id="player-name" placeholder="اسمت رو بنویس..." maxlength="30">
                 <button id="submit-score-btn">ثبت رکورد</button>
                 <p id="record-message" style="color: #e74c3c; display: none;">اسمت رو خالی نذار!</p>
             </div>
-
-            <!-- دکمه‌های برگشت -->
             <button id="restart-btn">دوباره بازی کن</button>
             <button id="back-to-menu-btn" class="dev-btn">بازگشت به منوی اصلی</button>
         </div>
 
         <!-- آهنگ‌ها -->
-        <audio id="bgm-quiz" src="ever_downward.mp3"></audio>
-        <audio id="bgm-dev" src="a_journey_in_modulating_time.mp3"></audio>
+        <audio id="bgm-quiz" src="audio/ever_downward.mp3"></audio>
+        <audio id="sfx-end" src="audio/robotnik_clear.mp3"></audio>
+        <audio id="bgm-dev" src="audio/a_journey_in_modulating_time.mp3"></audio>
 
-    </div>
+    </div> <!-- بسته شدن quiz-container -->
 
-    <!-- متن کپی‌رایت -->
     <footer class="copyright">
         Musics by: KartKerw (Dr. Robotnik's Ring Racers) - Fat Bard (Die in the dungeon)
     </footer>
