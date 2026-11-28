@@ -253,7 +253,7 @@ btnBackToArabic.addEventListener('click', () => {
 
 btnEmailDev.addEventListener('click', () => {
     window.location.href =
-        'mailto:chemicalpony198@gmail.com?subject=SchoolGames%20Feedback';
+        'mailto:chemicalpony1982@gmail.com?subject=SchoolGames%20Feedback';
 });
 
 // ==========================================
