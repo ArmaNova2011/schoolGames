@@ -6,7 +6,6 @@ let timerInterval;
 let timeLeft = 10;
 let lives = 3;
 
-// رمز Developer Mode را با رمز قبلی خودت جایگزین کن
 const DEV_PASSWORD = "OPEN_my-gamesDevMode";
 
 // ==========================================
