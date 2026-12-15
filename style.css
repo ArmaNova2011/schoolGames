@@ -362,3 +362,62 @@ body:has(#arabic-menu-screen.active),
 body:has(#arabic-notes-screen.active) {
     background: linear-gradient(135deg, #e85d04, #ff8c00);
 }
+
+/* ===== Chessboard Fix ===== */
+
+.chessboard {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-rows: repeat(8, minmax(0, 1fr));
+
+    width: min(90vw, 480px);
+    aspect-ratio: 1 / 1;
+
+    margin: 20px auto;
+    direction: ltr;
+    border: 4px solid #493522;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.chess-square {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    aspect-ratio: 1 / 1;
+    min-width: 0;
+    min-height: 0;
+
+    font-size: clamp(22px, 7vw, 48px);
+    line-height: 1;
+    cursor: pointer;
+    user-select: none;
+    box-sizing: border-box;
+}
+
+.chess-square.light {
+    background-color: #f0d9b5;
+}
+
+.chess-square.dark {
+    background-color: #b58863;
+}
+
+.chess-square.white-piece {
+    color: #fff;
+    text-shadow: 1px 2px 3px #222;
+}
+
+.chess-square.black-piece {
+    color: #171717;
+}
+
+.chess-square.selected {
+    outline: 4px solid #f1c40f;
+    outline-offset: -4px;
+}
+
+.chess-title {
+    text-align: center;
+}
