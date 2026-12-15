@@ -680,3 +680,297 @@ submitScoreBtn.addEventListener('click', function () {
         });
 
 });
+
+
+// ==========================================
+// مدیریت بخش شطرنج
+// ==========================================
+
+const chessScreen = document.getElementById('chess-screen');
+const chessboard = document.getElementById('chessboard');
+const chessMessage = document.getElementById('chess-message');
+const chessPuzzleTitle = document.getElementById('chess-puzzle-title');
+
+const btnChess = document.getElementById('btn-chess');
+const btnChessReset = document.getElementById('btn-chess-reset');
+const btnChessHint = document.getElementById('btn-chess-hint');
+const btnChessNext = document.getElementById('btn-chess-next');
+const btnBackToMainFromChess = document.getElementById('btn-back-to-main-from-chess');
+
+const chessPieces = {
+    K: '♔', Q: '♕', R: '♖', B: '♗', N: '♘', P: '♙',
+    k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟'
+};
+
+let currentPuzzleIndex = 0;
+let selectedSquare = null;
+let chessPuzzleSolved = false;
+let originalChessBoard = null;
+
+// کپی مستقل از صفحه شطرنج
+function copyChessBoard(board) {
+    return board.map(row => [...row]);
+}
+
+// ساخت صفحه شطرنج
+function buildChessboard(puzzle) {
+    if (!chessboard || !puzzle) return;
+
+    chessboard.innerHTML = '';
+
+    chessPuzzleTitle.innerText =
+        `پازل ${currentPuzzleIndex + 1}: ${puzzle.title}`;
+
+    chessMessage.innerText = puzzle.goal;
+    chessMessage.style.color = '#fff';
+
+    for (let row = 0; row < 8; row++) {
+        for (let col = 0; col < 8; col++) {
+            const square = document.createElement('div');
+
+            square.classList.add('chess-square');
+
+            square.classList.add(
+                (row + col) % 2 === 0 ? 'light' : 'dark'
+            );
+
+            square.dataset.row = row;
+            square.dataset.col = col;
+
+            const piece = puzzle.board[row][col];
+
+            if (piece) {
+                square.textContent = chessPieces[piece] || '';
+
+                square.classList.add(
+                    piece === piece.toUpperCase()
+                        ? 'white-piece'
+                        : 'black-piece'
+                );
+            }
+
+            square.addEventListener('click', () => {
+                handleChessSquareClick(
+                    square,
+                    row,
+                    col,
+                    puzzle
+                );
+            });
+
+            chessboard.appendChild(square);
+        }
+    }
+}
+
+// مدیریت کلیک روی خانه‌ها
+function handleChessSquareClick(square, row, col, puzzle) {
+
+    // بعد از حل پازل، حرکت جدید پذیرفته نمی‌شود.
+    if (chessPuzzleSolved) return;
+
+    // اگر قبلاً مهره‌ای انتخاب شده باشد
+    if (selectedSquare) {
+
+        const fromRow = Number(selectedSquare.dataset.row);
+        const fromCol = Number(selectedSquare.dataset.col);
+
+        // کلیک دوباره روی همان مهره = لغو انتخاب
+        if (fromRow === row && fromCol === col) {
+            selectedSquare.classList.remove('selected');
+            selectedSquare = null;
+            return;
+        }
+
+        const solution = puzzle.solution;
+
+        // بررسی حرکت صحیح
+        if (
+            fromRow === solution.from[0] &&
+            fromCol === solution.from[1] &&
+            row === solution.to[0] &&
+            col === solution.to[1]
+        ) {
+
+            const piece = puzzle.board[fromRow][fromCol];
+
+            // اجرای حرکت
+            puzzle.board[fromRow][fromCol] = '';
+            puzzle.board[row][col] = piece;
+
+            chessPuzzleSolved = true;
+            selectedSquare = null;
+
+            // بازسازی صفحه
+            buildChessboard(puzzle);
+
+            // نمایش پیام موفقیت بعد از بازسازی
+            chessMessage.innerText =
+                '🎉 آفرین! پازل رو حل کردی!';
+
+            chessMessage.style.color = '#2ecc71';
+
+            btnChessNext.style.display = 'inline-block';
+            btnChessHint.style.display = 'none';
+
+        } else {
+
+            // حرکت اشتباه
+            chessMessage.innerText =
+                '❌ حرکت درست نیست! دوباره فکر کن...';
+
+            chessMessage.style.color = '#e74c3c';
+
+            selectedSquare.classList.remove('selected');
+            selectedSquare = null;
+
+            document.querySelectorAll('.chess-square')
+                .forEach(sq => {
+                    sq.classList.remove('selected');
+                });
+        }
+
+        return;
+    }
+
+    // انتخاب مهره سفید
+    const piece = puzzle.board[row][col];
+
+    if (piece && piece === piece.toUpperCase()) {
+
+        selectedSquare = square;
+        square.classList.add('selected');
+
+        chessMessage.style.color = '#fff';
+
+    } else {
+
+        chessMessage.innerText =
+            'این مهره مال تو نیست! مهره سفید رو انتخاب کن.';
+
+        chessMessage.style.color = '#e74c3c';
+    }
+}
+
+// بارگذاری پازل
+function loadChessPuzzle(index) {
+
+    if (
+        !Array.isArray(chessPuzzles) ||
+        chessPuzzles.length === 0
+    ) {
+        chessMessage.innerText =
+            'هنوز هیچ پازل شطرنجی تعریف نشده است.';
+
+        return;
+    }
+
+    if (index < 0 || index >= chessPuzzles.length) return;
+
+    currentPuzzleIndex = index;
+
+    // ذخیره وضعیت اولیه برای Reset
+    originalChessBoard = copyChessBoard(
+        chessPuzzles[currentPuzzleIndex].board
+    );
+
+    chessPuzzles[currentPuzzleIndex].board =
+        copyChessBoard(originalChessBoard);
+
+    selectedSquare = null;
+    chessPuzzleSolved = false;
+
+    btnChessNext.style.display = 'none';
+    btnChessHint.style.display = 'inline-block';
+
+    buildChessboard(chessPuzzles[currentPuzzleIndex]);
+}
+
+// ورود به بخش شطرنج
+if (btnChess) {
+
+    btnChess.addEventListener('click', () => {
+
+        mainMenuScreen.classList.remove('active');
+        chessScreen.classList.add('active');
+
+        loadChessPuzzle(0);
+    });
+}
+
+// بازگشت به منوی اصلی
+if (btnBackToMainFromChess) {
+
+    btnBackToMainFromChess.addEventListener('click', () => {
+
+        chessScreen.classList.remove('active');
+        mainMenuScreen.classList.add('active');
+
+        selectedSquare = null;
+    });
+}
+
+// دکمه Reset
+if (btnChessReset) {
+
+    btnChessReset.addEventListener('click', () => {
+
+        if (
+            !chessPuzzles ||
+            !chessPuzzles[currentPuzzleIndex]
+        ) return;
+
+        // برگرداندن صفحه به وضعیت اولیه
+        chessPuzzles[currentPuzzleIndex].board =
+            copyChessBoard(originalChessBoard);
+
+        selectedSquare = null;
+        chessPuzzleSolved = false;
+
+        btnChessNext.style.display = 'none';
+        btnChessHint.style.display = 'inline-block';
+
+        buildChessboard(chessPuzzles[currentPuzzleIndex]);
+    });
+}
+
+// دکمه راهنما
+if (btnChessHint) {
+
+    btnChessHint.addEventListener('click', () => {
+
+        const puzzle =
+            chessPuzzles && chessPuzzles[currentPuzzleIndex];
+
+        if (!puzzle || chessPuzzleSolved) return;
+
+        chessMessage.innerText =
+            `💡 راهنما: ${puzzle.hint}`;
+
+        chessMessage.style.color = '#f1c40f';
+    });
+}
+
+// دکمه پازل بعدی
+if (btnChessNext) {
+
+    btnChessNext.addEventListener('click', () => {
+
+        if (!chessPuzzleSolved) return;
+
+        if (currentPuzzleIndex + 1 < chessPuzzles.length) {
+
+            loadChessPuzzle(currentPuzzleIndex + 1);
+
+        } else {
+
+            chessMessage.innerText =
+                '🎉 همه پازل‌ها رو حل کردی! آفرین!';
+
+            chessMessage.style.color = '#2ecc71';
+
+            btnChessNext.style.display = 'none';
+            btnChessHint.style.display = 'none';
+        }
+    });
+}
