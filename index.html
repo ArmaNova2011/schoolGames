@@ -17,6 +17,7 @@
             <div class="main-menu-buttons">
                 <button id="btn-geography" class="subject-btn geo-btn">جغرافیا</button>
                 <button id="btn-arabic" class="subject-btn ar-btn">عربی</button>
+                <button id="btn-chess" class="subject-btn">پازل شطرنج ♟️</button>
             </div>
             
             <button id="btn-dev-mode" class="dev-btn">Developer Mode</button>
@@ -50,7 +51,21 @@
             <button id="btn-back-to-main-from-geo" class="dev-btn">بازگشت به منوی اصلی</button>
         </div>
 
-        <!-- ... بقیه صفحات (password-modal، dev-screen، questions-list، quiz-screen، end-screen) بدون تغییر می‌مونن ... -->
+ <!-- صفحه شطرنج -->
+        <div id="chess-screen" class="screen">
+            <h1 class="chess-title">پازل شطرنج</h1>
+            <p id="chess-puzzle-title">مات در یک حرکت</p>
+            <p id="chess-message">هدف: ...</p>
+        
+            <div id="chessboard" class="chessboard"></div>
+        
+            <div class="chess-controls">
+                <button id="btn-chess-hint" class="dev-btn">💡 راهنما</button>
+                <button id="btn-chess-next" class="dev-btn" style="display:none;">پازل بعدی ➡️</button>
+                <button id="btn-chess-reset" class="dev-btn">شروع دوباره</button>
+                <button id="btn-back-to-main-from-chess" class="dev-btn">بازگشت به منوی اصلی</button>
+            </div>
+        </div>
         
         <!-- مودال رمز عبور -->
         <div id="password-modal" class="modal">
@@ -124,6 +139,7 @@
     </footer>
 
     <script src="questions.js"></script>
+    <script src="chesspdb.js"></script> <!-- اضافه شد -->
     <script src="script.js"></script>
 </body>
 </html>
